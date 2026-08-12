@@ -12,6 +12,7 @@
             --accent: #b07aff; --accent-hover: #d4a5ff; --footer-border: rgba(255,255,255,0.05);
             --toggle-bg: rgba(255,255,255,0.08); --toggle-border: rgba(255,255,255,0.1);
             --bold-text: #fff; --highlight-bg: linear-gradient(135deg, rgba(131,58,180,0.12), rgba(253,29,29,0.06)); --highlight-border: rgba(131,58,180,0.2);
+            --alert-bg: rgba(253, 29, 29, 0.1); --alert-border: rgba(253, 29, 29, 0.3); --alert-text: #ff6b6b;
             --grad1: rgba(120, 50, 255, 0.15); --grad2: rgba(255, 50, 120, 0.1); --grad3: rgba(50, 120, 255, 0.1);
         }
         [data-theme="light"] {
@@ -20,6 +21,7 @@
             --accent: #7c3aed; --accent-hover: #5b21b6; --footer-border: rgba(0,0,0,0.08);
             --toggle-bg: rgba(0,0,0,0.06); --toggle-border: rgba(0,0,0,0.1);
             --bold-text: #1a1a2e; --highlight-bg: linear-gradient(135deg, rgba(131,58,180,0.08), rgba(253,29,29,0.04)); --highlight-border: rgba(131,58,180,0.18);
+            --alert-bg: rgba(253, 29, 29, 0.05); --alert-border: rgba(253, 29, 29, 0.2); --alert-text: #d32f2f;
             --grad1: rgba(120, 50, 255, 0.08); --grad2: rgba(255, 50, 120, 0.06); --grad3: rgba(50, 120, 255, 0.06);
         }
         * { margin: 0; padding: 0; box-sizing: border-box; }
@@ -38,6 +40,7 @@
         .page-header { margin-bottom: 2.5rem; animation: fadeUp 0.6s ease; }
         .page-header h1 { font-size: 2rem; font-weight: 800; color: var(--heading); margin-bottom: 0.3rem; transition: color 0.4s; }
         .page-header .date { font-size: 0.82rem; color: var(--text-muted); transition: color 0.4s; }
+        
         .section { background: var(--card-bg); border: 1px solid var(--card-border); border-radius: 16px; padding: 1.5rem; margin-bottom: 1rem; backdrop-filter: blur(10px); transition: all 0.3s; animation: fadeUp 0.6s ease both; }
         .section:nth-child(2) { animation-delay: 0.05s; } .section:nth-child(3) { animation-delay: 0.1s; }
         .section:nth-child(4) { animation-delay: 0.15s; } .section:nth-child(5) { animation-delay: 0.2s; }
@@ -45,11 +48,15 @@
         .section:nth-child(8) { animation-delay: 0.35s; }
         .section:hover { border-color: rgba(131, 58, 180, 0.25); }
         .section.highlight { background: var(--highlight-bg); border-color: var(--highlight-border); }
+        .section.alert { background: var(--alert-bg); border-color: var(--alert-border); }
+        .section.alert h2 { color: var(--alert-text); }
+        
         .section h2 { font-size: 1.05rem; font-weight: 700; color: var(--heading); margin-bottom: 0.5rem; display: flex; align-items: center; gap: 0.5rem; transition: color 0.4s; }
         .section p { color: var(--text-secondary); font-size: 0.9rem; transition: color 0.4s; }
         .section a { color: var(--accent); font-weight: 600; text-decoration: none; }
         .section a:hover { color: var(--accent-hover); }
         .section strong { color: var(--bold-text); transition: color 0.4s; }
+        
         .footer { text-align: center; padding: 2rem 0 1rem; font-size: 0.8rem; color: var(--text-muted); border-top: 1px solid var(--footer-border); margin-top: 1rem; transition: all 0.4s; }
         .hidden { display: none; }
         @keyframes fadeUp { from { opacity: 0; transform: translateY(15px); } to { opacity: 1; transform: translateY(0); } }
@@ -71,24 +78,80 @@
 
         <div id="en">
             <div class="page-header"><h1>📋 Terms of Use (EULA)</h1><span class="date">Last updated: August 12, 2026</span></div>
-            <div class="section"><h2><span>📌</span> Terms</h2><p>By accessing and using the Unfollow You application, you agree to be bound by these Terms of Use and agree that you are responsible for compliance with any applicable local laws.</p></div>
-            <div class="section highlight"><h2><span>💳</span> Subscriptions</h2><p>Unfollow You offers auto-renewing subscriptions (PRO packages) that unlock premium features and unlimited analytics. Payment will be charged to your Apple ID account at the confirmation of purchase. Subscription automatically renews unless it is canceled at least 24 hours before the end of the current period. Your account will be charged for renewal within 24 hours prior to the end of the current period. You can manage and cancel your subscriptions by going to your account settings on the App Store after purchase.</p></div>
-            <div class="section"><h2><span>⚖️</span> Limitations</h2><p>In no event shall Unfollow You or its suppliers be liable for any damages (including, without limitation, damages for loss of data or profit, or due to business interruption) arising out of the use or inability to use the application.</p></div>
-            <div class="section"><h2><span>⚠️</span> Disclaimer</h2><p>The materials within the Unfollow You application are provided on an 'as is' basis. We make no warranties, expressed or implied. Unfollow You is <strong>not affiliated with, endorsed by, or sponsored by Instagram or Meta Platforms, Inc.</strong></p></div>
-            <div class="section"><h2><span>🔄</span> Modifications</h2><p>We may revise these terms of service at any time without notice. By using this application, you are agreeing to be bound by the then current version of these terms.</p></div>
-            <div class="section"><h2><span>🍎</span> Standard Apple EULA</h2><p>This agreement incorporates by reference the <a href="https://www.apple.com/legal/internet-services/itunes/dev/stdeula/" target="_blank">Apple Standard End User License Agreement</a>.</p></div>
-            <div class="section"><h2><span>📧</span> Contact</h2><p>If you have any questions regarding these terms, please contact: <a href="mailto:yusufefesolak@gmail.com">yusufefesolak@gmail.com</a></p></div>
+            
+            <div class="section">
+                <h2><span>📌</span> Terms & Acceptance</h2>
+                <p>By accessing and using the Unfollow You application, you agree to be strictly bound by these Terms of Use. You accept that you are solely responsible for your compliance with any applicable local laws and Instagram's terms of service.</p>
+            </div>
+            
+            <div class="section highlight">
+                <h2><span>💳</span> Subscriptions & PRO Features</h2>
+                <p>Unfollow You offers auto-renewing subscriptions (PRO packages) unlocking premium analytics. Payment is charged to your Apple ID upon purchase confirmation. Subscriptions renew automatically unless canceled at least 24 hours before the period ends. You can manage cancellations directly through your App Store Account Settings.</p>
+            </div>
+            
+            <div class="section alert">
+                <h2><span>⚖️</span> Absolute Limitation of Liability</h2>
+                <p><strong>You use this application entirely at your own risk.</strong> In no event shall Unfollow You, its developer, or its affiliates be liable for any direct, indirect, incidental, or consequential damages. This includes, but is not limited to: loss of data, loss of followers, account suspensions, action blocks, bans, or permanent removal of your Instagram account. We provide no guarantee that the app will function uninterrupted or without errors.</p>
+            </div>
+            
+            <div class="section">
+                <h2><span>⚠️</span> Independent Entity Disclaimer</h2>
+                <p>The materials and analytics provided within Unfollow You are provided strictly on an 'as is' and 'as available' basis. We make no warranties, expressed or implied. <strong>Unfollow You is entirely independent and is NOT affiliated with, endorsed by, sponsored by, or associated in any way with Instagram or Meta Platforms, Inc.</strong></p>
+            </div>
+            
+            <div class="section">
+                <h2><span>🛡️</span> Indemnification</h2>
+                <p>You agree to indemnify, defend, and hold harmless the developer of Unfollow You from any claims, liabilities, damages, losses, and expenses (including legal fees) arising out of or in any way connected with your access to or use of the app, or your violation of these Terms.</p>
+            </div>
+            
+            <div class="section">
+                <h2><span>🍎</span> Standard Apple EULA</h2>
+                <p>This agreement incorporates by reference the <a href="https://www.apple.com/legal/internet-services/itunes/dev/stdeula/" target="_blank">Apple Standard End User License Agreement</a>. Where a conflict arises, these terms supersede the standard EULA regarding liability limits.</p>
+            </div>
+            
+            <div class="section">
+                <h2><span>📧</span> Contact</h2>
+                <p>If you have any questions regarding these terms, please contact: <a href="mailto:yusufefesolak@gmail.com">yusufefesolak@gmail.com</a></p>
+            </div>
         </div>
 
         <div id="tr" class="hidden">
             <div class="page-header"><h1>📋 Kullanım Koşulları (EULA)</h1><span class="date">Son güncelleme: 12 Ağustos 2026</span></div>
-            <div class="section"><h2><span>📌</span> Koşullar</h2><p>Unfollow You uygulamasına erişerek ve kullanarak bu Kullanım Koşulları'na bağlı olmayı kabul eder ve geçerli yerel yasalara uyma sorumluluğunuzun size ait olduğunu kabul edersiniz.</p></div>
-            <div class="section highlight"><h2><span>💳</span> Abonelikler</h2><p>Unfollow You, premium özelliklerin ve sınırsız analizlerin kilidini açan otomatik yenilenen abonelikler (PRO paketleri) sunar. Ödeme, satın alma onayında Apple Kimliği hesabınızdan tahsil edilir. Abonelik, mevcut dönemin bitiminden en az 24 saat önce iptal edilmediği sürece otomatik olarak yenilenir. Hesabınız, mevcut dönemin bitiminden 24 saat önce yenileme için ücretlendirilir. Satın alma işleminden sonra App Store hesap ayarlarınıza giderek aboneliklerinizi yönetebilir ve iptal edebilirsiniz.</p></div>
-            <div class="section"><h2><span>⚖️</span> Sorumluluk Sınırlaması</h2><p>Hiçbir durumda Unfollow You veya tedarikçileri, uygulamanın kullanımından veya kullanılamamasından kaynaklanan herhangi bir zarardan (veri kaybı, kâr kaybı veya iş kesintisi dahil ancak bunlarla sınırlı olmamak üzere) sorumlu tutulamaz.</p></div>
-            <div class="section"><h2><span>⚠️</span> Feragat</h2><p>Unfollow You uygulamasındaki materyaller "olduğu gibi" sunulmaktadır. Açık veya zımni hiçbir garanti vermiyoruz. Unfollow You, <strong>Instagram veya Meta Platforms, Inc. ile bağlantılı, onlar tarafından onaylanmış veya desteklenmiş değildir.</strong></p></div>
-            <div class="section"><h2><span>🔄</span> Değişiklikler</h2><p>Bu hizmet koşullarını herhangi bir zamanda bildirimde bulunmaksızın revize edebiliriz. Bu uygulamayı kullanarak, o anki geçerli koşullara bağlı olmayı kabul etmiş olursunuz.</p></div>
-            <div class="section"><h2><span>🍎</span> Standart Apple EULA</h2><p>Bu sözleşme, <a href="https://www.apple.com/legal/internet-services/itunes/dev/stdeula/" target="_blank">Apple Standart Son Kullanıcı Lisans Sözleşmesi</a>'ni referans olarak dahil eder.</p></div>
-            <div class="section"><h2><span>📧</span> İletişim</h2><p>Bu koşullarla ilgili sorularınız varsa lütfen iletişime geçin: <a href="mailto:yusufefesolak@gmail.com">yusufefesolak@gmail.com</a></p></div>
+            
+            <div class="section">
+                <h2><span>📌</span> Koşullar ve Kabul</h2>
+                <p>Unfollow You uygulamasına erişerek ve kullanarak bu Kullanım Koşulları'na kesin olarak bağlı olmayı kabul edersiniz. Geçerli yerel yasalara ve Instagram'ın hizmet şartlarına uymaktan tamamen ve tek başınıza sorumlu olduğunuzu kabul edersiniz.</p>
+            </div>
+            
+            <div class="section highlight">
+                <h2><span>💳</span> Abonelikler ve PRO Özellikler</h2>
+                <p>Unfollow You, premium analizlerin kilidini açan otomatik yenilenen abonelikler (PRO paketleri) sunar. Ödeme, satın alma onayında Apple Kimliği hesabınızdan tahsil edilir. Abonelik, mevcut dönemin bitiminden en az 24 saat önce iptal edilmediği sürece otomatik olarak yenilenir. Abonelik iptallerini App Store Hesap Ayarları üzerinden yönetebilirsiniz.</p>
+            </div>
+            
+            <div class="section alert">
+                <h2><span>⚖️</span> Kesin Sorumluluk Reddi ve Sınırlandırması</h2>
+                <p><strong>Bu uygulamayı kullanmanın tüm riski tamamen size aittir.</strong> Hiçbir durumda Unfollow You, geliştiricisi veya bağlı kuruluşları doğrudan, dolaylı, arızi veya sonuç niteliğindeki hiçbir zarardan sorumlu tutulamaz. Buna; veri kaybı, takipçi kaybı, Instagram hesabınızın askıya alınması, işlem engeli yemesi, kapatılması (ban) veya kalıcı olarak silinmesi dahildir ancak bunlarla sınırlı değildir. Uygulamanın kesintisiz veya hatasız çalışacağına dair hiçbir garanti vermemekteyiz.</p>
+            </div>
+            
+            <div class="section">
+                <h2><span>⚠️</span> Bağımsız Kuruluş Beyanı</h2>
+                <p>Unfollow You uygulamasındaki materyaller ve analizler kesinlikle "olduğu gibi" ve "mevcut olduğu şekilde" sunulmaktadır. Açık veya zımni hiçbir garanti vermiyoruz. <strong>Unfollow You tamamen bağımsızdır ve Instagram veya Meta Platforms, Inc. ile hiçbir bağlantısı, sponsorluğu, onayı veya ortaklığı BULUNMAMAKTADIR.</strong></p>
+            </div>
+            
+            <div class="section">
+                <h2><span>🛡️</span> Tazminat</h2>
+                <p>Uygulamaya erişiminizden, kullanımınızdan veya bu Koşulları ihlal etmenizden doğacak her türlü iddia, yükümlülük, zarar, kayıp ve masrafa (yasal ücretler dahil) karşı Unfollow You geliştiricisini tazmin etmeyi, savunmayı ve zararsız tutmayı kabul edersiniz.</p>
+            </div>
+            
+            <div class="section">
+                <h2><span>🍎</span> Standart Apple EULA</h2>
+                <p>Bu sözleşme, <a href="https://www.apple.com/legal/internet-services/itunes/dev/stdeula/" target="_blank">Apple Standart Son Kullanıcı Lisans Sözleşmesi</a>'ni referans olarak dahil eder. Sorumluluk sınırları konusunda bir çelişki olması durumunda, bu sözleşmedeki şartlar geçerli olacaktır.</p>
+            </div>
+            
+            <div class="section">
+                <h2><span>📧</span> İletişim</h2>
+                <p>Bu koşullarla ilgili sorularınız varsa lütfen iletişime geçin: <a href="mailto:yusufefesolak@gmail.com">yusufefesolak@gmail.com</a></p>
+            </div>
         </div>
 
         <div class="footer">&copy; 2026 Yusuf Efe Solak. All rights reserved.</div>
