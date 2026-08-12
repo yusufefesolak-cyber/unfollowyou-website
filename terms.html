@@ -1,109 +1,119 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-theme="dark">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Terms of Use - Unfollow You</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
     <style>
+        :root {
+            --bg: #0a0a0f; --card-bg: rgba(255,255,255,0.04); --card-border: rgba(255,255,255,0.08);
+            --text: #e0e0e0; --text-secondary: #999; --text-muted: #666; --heading: #fff;
+            --accent: #b07aff; --accent-hover: #d4a5ff; --footer-border: rgba(255,255,255,0.05);
+            --toggle-bg: rgba(255,255,255,0.08); --toggle-border: rgba(255,255,255,0.1);
+            --bold-text: #fff; --highlight-bg: linear-gradient(135deg, rgba(131,58,180,0.12), rgba(253,29,29,0.06)); --highlight-border: rgba(131,58,180,0.2);
+            --grad1: rgba(120, 50, 255, 0.15); --grad2: rgba(255, 50, 120, 0.1); --grad3: rgba(50, 120, 255, 0.1);
+        }
+        [data-theme="light"] {
+            --bg: #f2f0f7; --card-bg: rgba(255,255,255,0.85); --card-border: rgba(131,58,180,0.12);
+            --text: #333; --text-secondary: #555; --text-muted: #888; --heading: #1a1a2e;
+            --accent: #7c3aed; --accent-hover: #5b21b6; --footer-border: rgba(0,0,0,0.08);
+            --toggle-bg: rgba(0,0,0,0.06); --toggle-border: rgba(0,0,0,0.1);
+            --bold-text: #1a1a2e; --highlight-bg: linear-gradient(135deg, rgba(131,58,180,0.08), rgba(253,29,29,0.04)); --highlight-border: rgba(131,58,180,0.18);
+            --grad1: rgba(120, 50, 255, 0.08); --grad2: rgba(255, 50, 120, 0.06); --grad3: rgba(50, 120, 255, 0.06);
+        }
         * { margin: 0; padding: 0; box-sizing: border-box; }
-        body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; line-height: 1.7; color: #333; background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); min-height: 100vh; padding: 2rem; }
-        .container { background: rgba(255,255,255,0.95); backdrop-filter: blur(10px); max-width: 700px; margin: 0 auto; padding: 2.5rem; border-radius: 20px; box-shadow: 0 20px 60px rgba(0,0,0,0.3); }
-        .lang-switch { text-align: right; margin-bottom: 1.5rem; }
-        .lang-btn { background: linear-gradient(135deg, #667eea, #764ba2); color: white; border: none; padding: 8px 18px; border-radius: 20px; cursor: pointer; font-size: 0.85rem; font-weight: 600; transition: transform 0.2s; }
-        .lang-btn:hover { transform: scale(1.05); }
-        h1 { font-size: 2rem; color: #1a1a2e; margin-bottom: 0.3rem; }
-        h2 { font-size: 1.2rem; color: #1a1a2e; margin-top: 1.5rem; margin-bottom: 0.5rem; }
-        p { margin-bottom: 0.8rem; color: #555; }
-        a { color: #667eea; text-decoration: none; font-weight: 500; }
-        a:hover { text-decoration: underline; }
-        .back { display: inline-block; margin-bottom: 1.5rem; font-size: 0.95rem; }
-        .date { font-size: 0.85rem; color: #999; margin-bottom: 1.5rem; }
-        .footer { margin-top: 2rem; font-size: 0.85rem; color: #999; border-top: 1px solid #eee; padding-top: 1rem; text-align: center; }
+        body { font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif; line-height: 1.7; color: var(--text); background: var(--bg); min-height: 100vh; overflow-x: hidden; transition: background 0.4s, color 0.4s; }
+        .bg-gradient { position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: radial-gradient(ellipse at 20% 50%, var(--grad1) 0%, transparent 50%), radial-gradient(ellipse at 80% 20%, var(--grad2) 0%, transparent 50%), radial-gradient(ellipse at 50% 80%, var(--grad3) 0%, transparent 50%); z-index: 0; transition: background 0.4s; }
+        .content { position: relative; z-index: 1; max-width: 680px; margin: 0 auto; padding: 3rem 1.5rem; }
+        .top-bar { position: fixed; top: 1.2rem; right: 1.5rem; z-index: 100; display: flex; gap: 0.5rem; align-items: center; }
+        .toggle-group { display: flex; background: var(--toggle-bg); border-radius: 12px; backdrop-filter: blur(20px); border: 1px solid var(--toggle-border); overflow: hidden; transition: all 0.4s; }
+        .t-btn { padding: 8px 14px; border: none; cursor: pointer; font-family: 'Inter', sans-serif; font-size: 0.8rem; font-weight: 600; color: var(--text-muted); background: transparent; transition: all 0.3s; }
+        .t-btn.active { color: var(--heading); background: rgba(131, 58, 180, 0.4); }
+        .t-btn:hover { color: var(--heading); }
+        .theme-btn { width: 38px; height: 38px; border-radius: 12px; border: 1px solid var(--toggle-border); background: var(--toggle-bg); backdrop-filter: blur(20px); cursor: pointer; font-size: 1.1rem; display: flex; align-items: center; justify-content: center; transition: all 0.3s; }
+        .theme-btn:hover { transform: scale(1.1); }
+        .back-btn { display: inline-flex; align-items: center; gap: 0.5rem; color: var(--accent); text-decoration: none; font-weight: 600; font-size: 0.9rem; margin-bottom: 2rem; transition: color 0.2s; }
+        .back-btn:hover { color: var(--accent-hover); }
+        .page-header { margin-bottom: 2.5rem; animation: fadeUp 0.6s ease; }
+        .page-header h1 { font-size: 2rem; font-weight: 800; color: var(--heading); margin-bottom: 0.3rem; transition: color 0.4s; }
+        .page-header .date { font-size: 0.82rem; color: var(--text-muted); transition: color 0.4s; }
+        .section { background: var(--card-bg); border: 1px solid var(--card-border); border-radius: 16px; padding: 1.5rem; margin-bottom: 1rem; backdrop-filter: blur(10px); transition: all 0.3s; animation: fadeUp 0.6s ease both; }
+        .section:nth-child(2) { animation-delay: 0.05s; } .section:nth-child(3) { animation-delay: 0.1s; }
+        .section:nth-child(4) { animation-delay: 0.15s; } .section:nth-child(5) { animation-delay: 0.2s; }
+        .section:nth-child(6) { animation-delay: 0.25s; } .section:nth-child(7) { animation-delay: 0.3s; }
+        .section:nth-child(8) { animation-delay: 0.35s; }
+        .section:hover { border-color: rgba(131, 58, 180, 0.25); }
+        .section.highlight { background: var(--highlight-bg); border-color: var(--highlight-border); }
+        .section h2 { font-size: 1.05rem; font-weight: 700; color: var(--heading); margin-bottom: 0.5rem; display: flex; align-items: center; gap: 0.5rem; transition: color 0.4s; }
+        .section p { color: var(--text-secondary); font-size: 0.9rem; transition: color 0.4s; }
+        .section a { color: var(--accent); font-weight: 600; text-decoration: none; }
+        .section a:hover { color: var(--accent-hover); }
+        .section strong { color: var(--bold-text); transition: color 0.4s; }
+        .footer { text-align: center; padding: 2rem 0 1rem; font-size: 0.8rem; color: var(--text-muted); border-top: 1px solid var(--footer-border); margin-top: 1rem; transition: all 0.4s; }
         .hidden { display: none; }
+        @keyframes fadeUp { from { opacity: 0; transform: translateY(15px); } to { opacity: 1; transform: translateY(0); } }
+        @media (max-width: 500px) { .top-bar { right: 0.8rem; } }
     </style>
 </head>
 <body>
-    <div class="container">
-        <a href="index.html" class="back">← Back / Ana Sayfa</a>
-        <div class="lang-switch">
-            <button class="lang-btn" onclick="toggleLang()">🇹🇷 Türkçe</button>
+    <div class="bg-gradient"></div>
+    <div class="top-bar">
+        <div class="toggle-group">
+            <button class="t-btn active" onclick="setLang('en')" id="btn-en">EN</button>
+            <button class="t-btn" onclick="setLang('tr')" id="btn-tr">TR</button>
         </div>
+        <button class="theme-btn" onclick="toggleTheme()" id="theme-icon">☀️</button>
+    </div>
 
-        <!-- English -->
+    <div class="content">
+        <a href="index.html" class="back-btn">← Back / Ana Sayfa</a>
+
         <div id="en">
-            <h1>📋 Terms of Use (EULA)</h1>
-            <p class="date">Last updated: August 12, 2026</p>
-
-            <h2>1. Terms</h2>
-            <p>By accessing and using the Unfollow You application, you agree to be bound by these Terms of Use and agree that you are responsible for compliance with any applicable local laws.</p>
-
-            <h2>2. Subscriptions</h2>
-            <p>Unfollow You offers auto-renewing subscriptions (PRO packages) that unlock premium features and unlimited analytics. Payment will be charged to your Apple ID account at the confirmation of purchase. Subscription automatically renews unless it is canceled at least 24 hours before the end of the current period. Your account will be charged for renewal within 24 hours prior to the end of the current period. You can manage and cancel your subscriptions by going to your account settings on the App Store after purchase.</p>
-
-            <h2>3. Limitations</h2>
-            <p>In no event shall Unfollow You or its suppliers be liable for any damages (including, without limitation, damages for loss of data or profit, or due to business interruption) arising out of the use or inability to use the application.</p>
-
-            <h2>4. Disclaimer</h2>
-            <p>The materials within the Unfollow You application are provided on an 'as is' basis. We make no warranties, expressed or implied. Unfollow You is not affiliated with, endorsed by, or sponsored by Instagram or Meta Platforms, Inc.</p>
-
-            <h2>5. Modifications</h2>
-            <p>We may revise these terms of service at any time without notice. By using this application, you are agreeing to be bound by the then current version of these terms.</p>
-
-            <h2>6. Standard Apple EULA</h2>
-            <p>This agreement incorporates by reference the <a href="https://www.apple.com/legal/internet-services/itunes/dev/stdeula/" target="_blank">Apple Standard End User License Agreement</a>.</p>
-
-            <h2>7. Contact</h2>
-            <p>If you have any questions regarding these terms, please contact: <a href="mailto:yusufefesolak@gmail.com">yusufefesolak@gmail.com</a></p>
+            <div class="page-header"><h1>📋 Terms of Use (EULA)</h1><span class="date">Last updated: August 12, 2026</span></div>
+            <div class="section"><h2><span>📌</span> Terms</h2><p>By accessing and using the Unfollow You application, you agree to be bound by these Terms of Use and agree that you are responsible for compliance with any applicable local laws.</p></div>
+            <div class="section highlight"><h2><span>💳</span> Subscriptions</h2><p>Unfollow You offers auto-renewing subscriptions (PRO packages) that unlock premium features and unlimited analytics. Payment will be charged to your Apple ID account at the confirmation of purchase. Subscription automatically renews unless it is canceled at least 24 hours before the end of the current period. Your account will be charged for renewal within 24 hours prior to the end of the current period. You can manage and cancel your subscriptions by going to your account settings on the App Store after purchase.</p></div>
+            <div class="section"><h2><span>⚖️</span> Limitations</h2><p>In no event shall Unfollow You or its suppliers be liable for any damages (including, without limitation, damages for loss of data or profit, or due to business interruption) arising out of the use or inability to use the application.</p></div>
+            <div class="section"><h2><span>⚠️</span> Disclaimer</h2><p>The materials within the Unfollow You application are provided on an 'as is' basis. We make no warranties, expressed or implied. Unfollow You is <strong>not affiliated with, endorsed by, or sponsored by Instagram or Meta Platforms, Inc.</strong></p></div>
+            <div class="section"><h2><span>🔄</span> Modifications</h2><p>We may revise these terms of service at any time without notice. By using this application, you are agreeing to be bound by the then current version of these terms.</p></div>
+            <div class="section"><h2><span>🍎</span> Standard Apple EULA</h2><p>This agreement incorporates by reference the <a href="https://www.apple.com/legal/internet-services/itunes/dev/stdeula/" target="_blank">Apple Standard End User License Agreement</a>.</p></div>
+            <div class="section"><h2><span>📧</span> Contact</h2><p>If you have any questions regarding these terms, please contact: <a href="mailto:yusufefesolak@gmail.com">yusufefesolak@gmail.com</a></p></div>
         </div>
 
-        <!-- Turkish -->
         <div id="tr" class="hidden">
-            <h1>📋 Kullanım Koşulları (EULA)</h1>
-            <p class="date">Son güncelleme: 12 Ağustos 2026</p>
-
-            <h2>1. Koşullar</h2>
-            <p>Unfollow You uygulamasına erişerek ve kullanarak bu Kullanım Koşulları'na bağlı olmayı kabul eder ve geçerli yerel yasalara uyma sorumluluğunuzun size ait olduğunu kabul edersiniz.</p>
-
-            <h2>2. Abonelikler</h2>
-            <p>Unfollow You, premium özelliklerin ve sınırsız analizlerin kilidini açan otomatik yenilenen abonelikler (PRO paketleri) sunar. Ödeme, satın alma onayında Apple Kimliği hesabınızdan tahsil edilir. Abonelik, mevcut dönemin bitiminden en az 24 saat önce iptal edilmediği sürece otomatik olarak yenilenir. Hesabınız, mevcut dönemin bitiminden 24 saat önce yenileme için ücretlendirilir. Satın alma işleminden sonra App Store hesap ayarlarınıza giderek aboneliklerinizi yönetebilir ve iptal edebilirsiniz.</p>
-
-            <h2>3. Sorumluluk Sınırlaması</h2>
-            <p>Hiçbir durumda Unfollow You veya tedarikçileri, uygulamanın kullanımından veya kullanılamamasından kaynaklanan herhangi bir zarardan (veri kaybı, kar kaybı veya iş kesintisi dahil ancak bunlarla sınırlı olmamak üzere) sorumlu tutulamaz.</p>
-
-            <h2>4. Feragat</h2>
-            <p>Unfollow You uygulamasındaki materyaller "olduğu gibi" sunulmaktadır. Açık veya zımni hiçbir garanti vermiyoruz. Unfollow You, Instagram veya Meta Platforms, Inc. ile bağlantılı, onlar tarafından onaylanmış veya desteklenmiş değildir.</p>
-
-            <h2>5. Değişiklikler</h2>
-            <p>Bu hizmet koşullarını herhangi bir zamanda bildirimde bulunmaksızın revize edebiliriz. Bu uygulamayı kullanarak, o anki geçerli koşullara bağlı olmayı kabul etmiş olursunuz.</p>
-
-            <h2>6. Standart Apple EULA</h2>
-            <p>Bu sözleşme, <a href="https://www.apple.com/legal/internet-services/itunes/dev/stdeula/" target="_blank">Apple Standart Son Kullanıcı Lisans Sözleşmesi</a>'ni referans olarak dahil eder.</p>
-
-            <h2>7. İletişim</h2>
-            <p>Bu koşullarla ilgili sorularınız varsa lütfen iletişime geçin: <a href="mailto:yusufefesolak@gmail.com">yusufefesolak@gmail.com</a></p>
+            <div class="page-header"><h1>📋 Kullanım Koşulları (EULA)</h1><span class="date">Son güncelleme: 12 Ağustos 2026</span></div>
+            <div class="section"><h2><span>📌</span> Koşullar</h2><p>Unfollow You uygulamasına erişerek ve kullanarak bu Kullanım Koşulları'na bağlı olmayı kabul eder ve geçerli yerel yasalara uyma sorumluluğunuzun size ait olduğunu kabul edersiniz.</p></div>
+            <div class="section highlight"><h2><span>💳</span> Abonelikler</h2><p>Unfollow You, premium özelliklerin ve sınırsız analizlerin kilidini açan otomatik yenilenen abonelikler (PRO paketleri) sunar. Ödeme, satın alma onayında Apple Kimliği hesabınızdan tahsil edilir. Abonelik, mevcut dönemin bitiminden en az 24 saat önce iptal edilmediği sürece otomatik olarak yenilenir. Hesabınız, mevcut dönemin bitiminden 24 saat önce yenileme için ücretlendirilir. Satın alma işleminden sonra App Store hesap ayarlarınıza giderek aboneliklerinizi yönetebilir ve iptal edebilirsiniz.</p></div>
+            <div class="section"><h2><span>⚖️</span> Sorumluluk Sınırlaması</h2><p>Hiçbir durumda Unfollow You veya tedarikçileri, uygulamanın kullanımından veya kullanılamamasından kaynaklanan herhangi bir zarardan (veri kaybı, kâr kaybı veya iş kesintisi dahil ancak bunlarla sınırlı olmamak üzere) sorumlu tutulamaz.</p></div>
+            <div class="section"><h2><span>⚠️</span> Feragat</h2><p>Unfollow You uygulamasındaki materyaller "olduğu gibi" sunulmaktadır. Açık veya zımni hiçbir garanti vermiyoruz. Unfollow You, <strong>Instagram veya Meta Platforms, Inc. ile bağlantılı, onlar tarafından onaylanmış veya desteklenmiş değildir.</strong></p></div>
+            <div class="section"><h2><span>🔄</span> Değişiklikler</h2><p>Bu hizmet koşullarını herhangi bir zamanda bildirimde bulunmaksızın revize edebiliriz. Bu uygulamayı kullanarak, o anki geçerli koşullara bağlı olmayı kabul etmiş olursunuz.</p></div>
+            <div class="section"><h2><span>🍎</span> Standart Apple EULA</h2><p>Bu sözleşme, <a href="https://www.apple.com/legal/internet-services/itunes/dev/stdeula/" target="_blank">Apple Standart Son Kullanıcı Lisans Sözleşmesi</a>'ni referans olarak dahil eder.</p></div>
+            <div class="section"><h2><span>📧</span> İletişim</h2><p>Bu koşullarla ilgili sorularınız varsa lütfen iletişime geçin: <a href="mailto:yusufefesolak@gmail.com">yusufefesolak@gmail.com</a></p></div>
         </div>
 
-        <div class="footer">
-            &copy; 2026 Yusuf Efe Solak. All rights reserved.
-        </div>
+        <div class="footer">&copy; 2026 Yusuf Efe Solak. All rights reserved.</div>
     </div>
 
     <script>
-        let lang = 'en';
-        function toggleLang() {
-            const btn = document.querySelector('.lang-btn');
-            if (lang === 'en') {
-                document.getElementById('en').classList.add('hidden');
-                document.getElementById('tr').classList.remove('hidden');
-                btn.textContent = '🇬🇧 English';
-                lang = 'tr';
-            } else {
-                document.getElementById('tr').classList.add('hidden');
-                document.getElementById('en').classList.remove('hidden');
-                btn.textContent = '🇹🇷 Türkçe';
-                lang = 'en';
-            }
+        function setLang(l) {
+            document.getElementById('en').classList.toggle('hidden', l !== 'en');
+            document.getElementById('tr').classList.toggle('hidden', l !== 'tr');
+            document.getElementById('btn-en').classList.toggle('active', l === 'en');
+            document.getElementById('btn-tr').classList.toggle('active', l === 'tr');
+            localStorage.setItem('lang', l);
         }
+        function toggleTheme() {
+            const html = document.documentElement;
+            const isDark = html.getAttribute('data-theme') === 'dark';
+            html.setAttribute('data-theme', isDark ? 'light' : 'dark');
+            document.getElementById('theme-icon').textContent = isDark ? '🌙' : '☀️';
+            localStorage.setItem('theme', isDark ? 'light' : 'dark');
+        }
+        const savedTheme = localStorage.getItem('theme') || 'dark';
+        const savedLang = localStorage.getItem('lang') || 'en';
+        document.documentElement.setAttribute('data-theme', savedTheme);
+        document.getElementById('theme-icon').textContent = savedTheme === 'dark' ? '☀️' : '🌙';
+        if (savedLang !== 'en') setLang(savedLang);
     </script>
 </body>
 </html>
