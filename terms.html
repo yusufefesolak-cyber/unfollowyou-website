@@ -5,40 +5,105 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Terms of Use - Unfollow You</title>
     <style>
-        body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; line-height: 1.6; color: #333; max-width: 800px; margin: 0 auto; padding: 2rem; background-color: #f9f9f9; }
-        .container { background-color: white; padding: 2rem; border-radius: 12px; box-shadow: 0 4px 6px rgba(0,0,0,0.1); }
-        h1, h2 { color: #000; }
-        a { color: #0066cc; text-decoration: none; }
-        .back { margin-bottom: 2rem; display: inline-block; }
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; line-height: 1.7; color: #333; background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); min-height: 100vh; padding: 2rem; }
+        .container { background: rgba(255,255,255,0.95); backdrop-filter: blur(10px); max-width: 700px; margin: 0 auto; padding: 2.5rem; border-radius: 20px; box-shadow: 0 20px 60px rgba(0,0,0,0.3); }
+        .lang-switch { text-align: right; margin-bottom: 1.5rem; }
+        .lang-btn { background: linear-gradient(135deg, #667eea, #764ba2); color: white; border: none; padding: 8px 18px; border-radius: 20px; cursor: pointer; font-size: 0.85rem; font-weight: 600; transition: transform 0.2s; }
+        .lang-btn:hover { transform: scale(1.05); }
+        h1 { font-size: 2rem; color: #1a1a2e; margin-bottom: 0.3rem; }
+        h2 { font-size: 1.2rem; color: #1a1a2e; margin-top: 1.5rem; margin-bottom: 0.5rem; }
+        p { margin-bottom: 0.8rem; color: #555; }
+        a { color: #667eea; text-decoration: none; font-weight: 500; }
+        a:hover { text-decoration: underline; }
+        .back { display: inline-block; margin-bottom: 1.5rem; font-size: 0.95rem; }
+        .date { font-size: 0.85rem; color: #999; margin-bottom: 1.5rem; }
+        .footer { margin-top: 2rem; font-size: 0.85rem; color: #999; border-top: 1px solid #eee; padding-top: 1rem; text-align: center; }
+        .hidden { display: none; }
     </style>
 </head>
 <body>
     <div class="container">
-        <a href="index.html" class="back">&larr; Back to Home</a>
-        <h1>Terms of Use (EULA)</h1>
-        <p><strong>Last updated:</strong> August 12, 2026</p>
-        
-        <h2>1. Terms</h2>
-        <p>By accessing and using the Unfollow You application, you agree to be bound by these Terms of Use and agree that you are responsible for compliance with any applicable local laws.</p>
+        <a href="index.html" class="back">← Back / Ana Sayfa</a>
+        <div class="lang-switch">
+            <button class="lang-btn" onclick="toggleLang()">🇹🇷 Türkçe</button>
+        </div>
 
-        <h2>2. Subscriptions</h2>
-        <p>Unfollow You offers auto-renewing subscriptions (PRO packages) that unlock premium features and unlimited analytics. Payment will be charged to your Apple ID account at the confirmation of purchase. Subscription automatically renews unless it is canceled at least 24 hours before the end of the current period. Your account will be charged for renewal within 24 hours prior to the end of the current period. You can manage and cancel your subscriptions by going to your account settings on the App Store after purchase.</p>
+        <!-- English -->
+        <div id="en">
+            <h1>📋 Terms of Use (EULA)</h1>
+            <p class="date">Last updated: August 12, 2026</p>
 
-        <h2>3. Limitations</h2>
-        <p>In no event shall Unfollow You or its suppliers be liable for any damages (including, without limitation, damages for loss of data or profit, or due to business interruption) arising out of the use or inability to use the Unfollow You application.</p>
+            <h2>1. Terms</h2>
+            <p>By accessing and using the Unfollow You application, you agree to be bound by these Terms of Use and agree that you are responsible for compliance with any applicable local laws.</p>
 
-        <h2>4. Disclaimer</h2>
-        <p>The materials within the Unfollow You application are provided on an 'as is' basis. We make no warranties, expressed or implied, and hereby disclaim and negate all other warranties including, without limitation, implied warranties or conditions of merchantability, fitness for a particular purpose, or non-infringement of intellectual property or other violation of rights.</p>
-        <p>Unfollow You is not affiliated with, endorsed by, or sponsored by Instagram or Meta Platforms, Inc.</p>
+            <h2>2. Subscriptions</h2>
+            <p>Unfollow You offers auto-renewing subscriptions (PRO packages) that unlock premium features and unlimited analytics. Payment will be charged to your Apple ID account at the confirmation of purchase. Subscription automatically renews unless it is canceled at least 24 hours before the end of the current period. Your account will be charged for renewal within 24 hours prior to the end of the current period. You can manage and cancel your subscriptions by going to your account settings on the App Store after purchase.</p>
 
-        <h2>5. Modifications</h2>
-        <p>We may revise these terms of service for the app at any time without notice. By using this application, you are agreeing to be bound by the then current version of these terms of service.</p>
-        
-        <h2>6. Standard Apple EULA</h2>
-        <p>This agreement incorporates by reference the <a href="https://www.apple.com/legal/internet-services/itunes/dev/stdeula/" target="_blank">Apple Standard End User License Agreement</a>.</p>
+            <h2>3. Limitations</h2>
+            <p>In no event shall Unfollow You or its suppliers be liable for any damages (including, without limitation, damages for loss of data or profit, or due to business interruption) arising out of the use or inability to use the application.</p>
 
-        <h2>7. Contact</h2>
-        <p>If you have any questions regarding these terms, please contact: <a href="mailto:yusufefesolak@gmail.com">yusufefesolak@gmail.com</a></p>
+            <h2>4. Disclaimer</h2>
+            <p>The materials within the Unfollow You application are provided on an 'as is' basis. We make no warranties, expressed or implied. Unfollow You is not affiliated with, endorsed by, or sponsored by Instagram or Meta Platforms, Inc.</p>
+
+            <h2>5. Modifications</h2>
+            <p>We may revise these terms of service at any time without notice. By using this application, you are agreeing to be bound by the then current version of these terms.</p>
+
+            <h2>6. Standard Apple EULA</h2>
+            <p>This agreement incorporates by reference the <a href="https://www.apple.com/legal/internet-services/itunes/dev/stdeula/" target="_blank">Apple Standard End User License Agreement</a>.</p>
+
+            <h2>7. Contact</h2>
+            <p>If you have any questions regarding these terms, please contact: <a href="mailto:yusufefesolak@gmail.com">yusufefesolak@gmail.com</a></p>
+        </div>
+
+        <!-- Turkish -->
+        <div id="tr" class="hidden">
+            <h1>📋 Kullanım Koşulları (EULA)</h1>
+            <p class="date">Son güncelleme: 12 Ağustos 2026</p>
+
+            <h2>1. Koşullar</h2>
+            <p>Unfollow You uygulamasına erişerek ve kullanarak bu Kullanım Koşulları'na bağlı olmayı kabul eder ve geçerli yerel yasalara uyma sorumluluğunuzun size ait olduğunu kabul edersiniz.</p>
+
+            <h2>2. Abonelikler</h2>
+            <p>Unfollow You, premium özelliklerin ve sınırsız analizlerin kilidini açan otomatik yenilenen abonelikler (PRO paketleri) sunar. Ödeme, satın alma onayında Apple Kimliği hesabınızdan tahsil edilir. Abonelik, mevcut dönemin bitiminden en az 24 saat önce iptal edilmediği sürece otomatik olarak yenilenir. Hesabınız, mevcut dönemin bitiminden 24 saat önce yenileme için ücretlendirilir. Satın alma işleminden sonra App Store hesap ayarlarınıza giderek aboneliklerinizi yönetebilir ve iptal edebilirsiniz.</p>
+
+            <h2>3. Sorumluluk Sınırlaması</h2>
+            <p>Hiçbir durumda Unfollow You veya tedarikçileri, uygulamanın kullanımından veya kullanılamamasından kaynaklanan herhangi bir zarardan (veri kaybı, kar kaybı veya iş kesintisi dahil ancak bunlarla sınırlı olmamak üzere) sorumlu tutulamaz.</p>
+
+            <h2>4. Feragat</h2>
+            <p>Unfollow You uygulamasındaki materyaller "olduğu gibi" sunulmaktadır. Açık veya zımni hiçbir garanti vermiyoruz. Unfollow You, Instagram veya Meta Platforms, Inc. ile bağlantılı, onlar tarafından onaylanmış veya desteklenmiş değildir.</p>
+
+            <h2>5. Değişiklikler</h2>
+            <p>Bu hizmet koşullarını herhangi bir zamanda bildirimde bulunmaksızın revize edebiliriz. Bu uygulamayı kullanarak, o anki geçerli koşullara bağlı olmayı kabul etmiş olursunuz.</p>
+
+            <h2>6. Standart Apple EULA</h2>
+            <p>Bu sözleşme, <a href="https://www.apple.com/legal/internet-services/itunes/dev/stdeula/" target="_blank">Apple Standart Son Kullanıcı Lisans Sözleşmesi</a>'ni referans olarak dahil eder.</p>
+
+            <h2>7. İletişim</h2>
+            <p>Bu koşullarla ilgili sorularınız varsa lütfen iletişime geçin: <a href="mailto:yusufefesolak@gmail.com">yusufefesolak@gmail.com</a></p>
+        </div>
+
+        <div class="footer">
+            &copy; 2026 Yusuf Efe Solak. All rights reserved.
+        </div>
     </div>
+
+    <script>
+        let lang = 'en';
+        function toggleLang() {
+            const btn = document.querySelector('.lang-btn');
+            if (lang === 'en') {
+                document.getElementById('en').classList.add('hidden');
+                document.getElementById('tr').classList.remove('hidden');
+                btn.textContent = '🇬🇧 English';
+                lang = 'tr';
+            } else {
+                document.getElementById('tr').classList.add('hidden');
+                document.getElementById('en').classList.remove('hidden');
+                btn.textContent = '🇹🇷 Türkçe';
+                lang = 'en';
+            }
+        }
+    </script>
 </body>
 </html>

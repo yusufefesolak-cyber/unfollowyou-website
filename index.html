@@ -5,46 +5,122 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Unfollow You - Support & Info</title>
     <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
         body {
             font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-            line-height: 1.6;
+            line-height: 1.7;
             color: #333;
-            max-width: 800px;
-            margin: 0 auto;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
             padding: 2rem;
-            background-color: #f9f9f9;
         }
         .container {
-            background-color: white;
-            padding: 2rem;
-            border-radius: 12px;
-            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+            background: rgba(255,255,255,0.95);
+            backdrop-filter: blur(10px);
+            max-width: 700px;
+            margin: 0 auto;
+            padding: 2.5rem;
+            border-radius: 20px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
         }
-        h1 { color: #000; }
-        a { color: #0066cc; text-decoration: none; }
+        .lang-switch {
+            text-align: right;
+            margin-bottom: 1.5rem;
+        }
+        .lang-btn {
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            color: white;
+            border: none;
+            padding: 8px 18px;
+            border-radius: 20px;
+            cursor: pointer;
+            font-size: 0.85rem;
+            font-weight: 600;
+            transition: transform 0.2s;
+        }
+        .lang-btn:hover { transform: scale(1.05); }
+        h1 { font-size: 2rem; color: #1a1a2e; margin-bottom: 0.5rem; }
+        h2 { font-size: 1.3rem; color: #1a1a2e; margin-top: 1.5rem; margin-bottom: 0.5rem; }
+        p { margin-bottom: 0.8rem; color: #555; }
+        a { color: #667eea; text-decoration: none; font-weight: 500; }
         a:hover { text-decoration: underline; }
-        .footer { margin-top: 2rem; font-size: 0.9rem; color: #666; border-top: 1px solid #eee; padding-top: 1rem; }
-        .links { margin: 1.5rem 0; display: flex; gap: 1rem; flex-direction: column; }
+        .links { margin: 1rem 0; display: flex; flex-direction: column; gap: 0.5rem; }
+        .links a {
+            display: inline-block;
+            padding: 12px 20px;
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            color: white;
+            border-radius: 12px;
+            text-align: center;
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+        .links a:hover { transform: translateY(-2px); box-shadow: 0 8px 25px rgba(102,126,234,0.4); text-decoration: none; }
+        .footer { margin-top: 2rem; font-size: 0.85rem; color: #999; border-top: 1px solid #eee; padding-top: 1rem; text-align: center; }
+        .hidden { display: none; }
+        .app-icon { font-size: 3rem; margin-bottom: 0.5rem; }
     </style>
 </head>
 <body>
     <div class="container">
-        <h1>Unfollow You</h1>
-        <p>Welcome to the official support and information page for <strong>Unfollow You</strong>, the ultimate analytics app.</p>
-        
-        <h2>Contact & Support</h2>
-        <p>If you have any questions, encounter any issues, or need help with your subscription, please feel free to reach out to us at:</p>
-        <p><strong>Email:</strong> <a href="mailto:yusufefesolak@gmail.com">yusufefesolak@gmail.com</a></p>
+        <div class="lang-switch">
+            <button class="lang-btn" onclick="toggleLang()">🇹🇷 Türkçe</button>
+        </div>
 
-        <h2>Legal Information</h2>
-        <div class="links">
-            <a href="privacy.html">Privacy Policy</a>
-            <a href="terms.html">Terms of Use (EULA)</a>
+        <!-- English -->
+        <div id="en">
+            <div class="app-icon">📊</div>
+            <h1>Unfollow You</h1>
+            <p>Welcome to the official support and information page for <strong>Unfollow You</strong>, the ultimate Instagram analytics and unfollower tracking app.</p>
+
+            <h2>📧 Contact & Support</h2>
+            <p>If you have any questions, encounter any issues, or need help with your subscription, please feel free to reach out to us:</p>
+            <p><strong>Email:</strong> <a href="mailto:yusufefesolak@gmail.com">yusufefesolak@gmail.com</a></p>
+
+            <h2>📜 Legal Information</h2>
+            <div class="links">
+                <a href="privacy.html">Privacy Policy</a>
+                <a href="terms.html">Terms of Use (EULA)</a>
+            </div>
+        </div>
+
+        <!-- Turkish -->
+        <div id="tr" class="hidden">
+            <div class="app-icon">📊</div>
+            <h1>Unfollow You</h1>
+            <p><strong>Unfollow You</strong> uygulamasının resmi destek ve bilgilendirme sayfasına hoş geldiniz. Instagram analiz ve takipten çıkan takip uygulaması.</p>
+
+            <h2>📧 İletişim & Destek</h2>
+            <p>Herhangi bir sorunuz varsa, bir problemle karşılaşırsanız veya aboneliğinizle ilgili yardıma ihtiyacınız olursa bizimle iletişime geçebilirsiniz:</p>
+            <p><strong>E-posta:</strong> <a href="mailto:yusufefesolak@gmail.com">yusufefesolak@gmail.com</a></p>
+
+            <h2>📜 Yasal Bilgiler</h2>
+            <div class="links">
+                <a href="privacy.html">Gizlilik Politikası</a>
+                <a href="terms.html">Kullanım Koşulları (EULA)</a>
+            </div>
         </div>
 
         <div class="footer">
             &copy; 2026 Yusuf Efe Solak. All rights reserved.
         </div>
     </div>
+
+    <script>
+        let lang = 'en';
+        function toggleLang() {
+            const btn = document.querySelector('.lang-btn');
+            if (lang === 'en') {
+                document.getElementById('en').classList.add('hidden');
+                document.getElementById('tr').classList.remove('hidden');
+                btn.textContent = '🇬🇧 English';
+                lang = 'tr';
+            } else {
+                document.getElementById('tr').classList.add('hidden');
+                document.getElementById('en').classList.remove('hidden');
+                btn.textContent = '🇹🇷 Türkçe';
+                lang = 'en';
+            }
+        }
+    </script>
 </body>
 </html>
